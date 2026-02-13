@@ -1,73 +1,103 @@
-# Welcome to your Lovable project
+# VeriSight Forensics Engine
 
-## Project info
+VeriSight is a cutting-edge forensic analysis platform designed to detect manipulation in digital media. Utilizing advanced deep learning models and a sleek, modern interface, VeriSight provides comprehensive tools for image and video authentication, deepfake detection, and forensic analysis.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+![VeriSight Banner](public/og-image.png)
 
-## How can I edit this code?
+## 🚀 Key Features
 
-There are several ways of editing your application.
+*   **Deepfake Detection**: Advanced AI algorithms to identify manipulated faces and synthetic media.
+*   **Video Forensics**: Frame-by-frame analysis with anomaly detection.
+*   **Image Authenticity**: Tools to detect metadata tampering and pixel-level inconsistencies.
+*   **Real-time Analysis**: Fast processing pipeline optimized for performance.
+*   **Professional Reporting**: Detailed analysis reports with confidence scores and visualizations.
+*   **Secure & Private**: Local processing ensures sensitive data remains secure.
 
-**Use Lovable**
+## 🛠️ Tech Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+### Frontend
+*   **Framework**: [React](https://reactjs.org/) + [Vite](https://vitejs.dev/)
+*   **Language**: [TypeScript](https://www.typescriptlang.org/)
+*   **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+*   **UI Components**: [shadcn/ui](https://ui.shadcn.com/)
+*   **Animations**: [Framer Motion](https://www.framer.com/motion/)
+*   **Icons**: [Lucide React](https://lucide.dev/)
+*   **Visualization**: [Recharts](https://recharts.org/)
 
-Changes made via Lovable will be committed automatically to this repo.
+### Backend
+*   **Framework**: [FastAPI](https://fastapi.tiangolo.com/)
+*   **Machine Learning**: [PyTorch](https://pytorch.org/), [Transformers](https://huggingface.co/docs/transformers/index)
+*   **Image Processing**: [OpenCV](https://opencv.org/), [Pillow](https://python-pillow.org/)
+*   **Server**: [Uvicorn](https://www.uvicorn.org/)
 
-**Use your preferred IDE**
+## 📦 Installation
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Prerequisites
+*   Node.js (v18+)
+*   Python (v3.10+)
+*   Git
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### 1. Clone the Repository
+```bash
+git clone https://github.com/suleshcreates/VeriSight.git
+cd VeriSight
+```
 
-Follow these steps:
+### 2. Backend Setup
+Navigate to the backend directory and set up the Python environment.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+```bash
+cd backend
+python -m venv venv
+# Windows
+.\venv\Scripts\activate
+# Linux/Mac
+source venv/bin/activate
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+pip install -r requirements.txt
+```
 
-# Step 3: Install the necessary dependencies.
-npm i
+### 3. Frontend Setup
+Navigate to the root directory (or src folder depending on structure) and install dependencies.
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+# From project root
+npm install
+```
+
+## 🏃‍♂️ Usage
+
+### Start Backend Server
+```bash
+cd backend
+# Make sure venv is activated
+uvicorn main:app --reload
+```
+
+### Start Frontend Application
+```bash
+# From project root
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The application will be available at `http://localhost:5173`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 🤝 Contributing
 
-**Use GitHub Codespaces**
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+1.  Fork the project
+2.  Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3.  Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4.  Push to the branch (`git push origin feature/AmazingFeature`)
+5.  Open a Pull Request
 
-## What technologies are used for this project?
+## 📄 License
 
-This project is built with:
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+---
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+<p align="center">
+  Built with ❤️ by <a href="https://github.com/suleshcreates">Sulesh Creates</a>
+</p>
