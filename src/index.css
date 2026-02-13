@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 85%;
+
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 85%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 85%;
+
+    --primary: 0 72% 51%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 70%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 72% 51%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 0 72% 51%;
+
+    --radius: 0.25rem;
+
+    --crimson: 0 72% 51%;
+    --crimson-glow: 0 100% 40%;
+    --crimson-deep: 0 80% 25%;
+    --steel: 220 10% 40%;
+    --terminal: 120 40% 55%;
+
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-display: 'Inter', sans-serif;
+
+    --glass-bg: hsla(0, 0%, 8%, 0.6);
+    --glass-border: hsla(0, 0%, 20%, 0.3);
+    --glass-blur: 20px;
+
+    --scan-red: hsla(0, 100%, 50%, 0.15);
+    --glow-red: 0 0 40px hsla(0, 100%, 50%, 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: hsl(var(--crimson) / 0.3);
+    color: hsl(var(--primary-foreground));
+  }
+}
+
+@layer components {
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+  }
+
+  .text-crimson {
+    color: hsl(var(--crimson));
+  }
+
+  .bg-crimson {
+    background-color: hsl(var(--crimson));
+  }
+
+  .text-terminal {
+    color: hsl(var(--terminal));
+  }
+
+  .glow-crimson {
+    box-shadow: var(--glow-red);
+  }
+
+  .scan-line {
+    background: linear-gradient(
+      transparent 0%,
+      hsl(var(--crimson) / 0.8) 50%,
+      transparent 100%
+    );
+    box-shadow: 0 0 20px hsl(var(--crimson) / 0.4);
+  }
+
+  .text-gradient-crimson {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--crimson)),
+      hsl(var(--crimson-deep))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-crimson {
+    border-color: hsl(var(--crimson) / 0.3);
+  }
+
+  .pulse-red {
+    animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .flicker {
+    animation: flicker 0.15s ease-in-out;
+  }
+
+  /* Premium HUD Utilities */
+  .hud-corner {
+    @apply absolute w-2 h-2 border-crimson/50;
+  }
+  
+  .hud-corner-tl { @apply top-0 left-0 border-t border-l; }
+  .hud-corner-tr { @apply top-0 right-0 border-t border-r; }
+  .hud-corner-bl { @apply bottom-0 left-0 border-b border-l; }
+  .hud-corner-br { @apply bottom-0 right-0 border-b border-r; }
+
+  .glitch-text {
+    position: relative;
+    animation: glitch 5s infinite;
+  }
+
+  .neural-grid {
+    background-image: radial-gradient(hsl(var(--crimson) / 0.15) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px hsl(var(--crimson) / 0.5)); }
+  50% { opacity: 0.4; filter: drop-shadow(0 0 2px hsl(var(--crimson) / 0.2)); }
+}
+
+@keyframes flicker {
+  0% { opacity: 1; }
+  25% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+  75% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0); text-shadow: none; }
+  92% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ff0000, -2px 0 #00ffff; }
+  94% { transform: translate(2px, -1px); text-shadow: -2px 0 #ff0000, 2px 0 #00ffff; }
+  96% { transform: translate(-1px, -2px); text-shadow: 1px 0 #ff0000, -1px 0 #00ffff; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 2px;
+}
